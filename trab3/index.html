@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyZone Pro — Central de Estudos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <span class="brand-icon">◈</span>
+    <span class="brand-text">StudyZone</span>
+    <span class="brand-badge">PRO</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Principal</div>
+    <button class="nav-item active" data-page="dashboard">
+      <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+    </button>
+    <button class="nav-item" data-page="timer">
+      <span class="nav-icon">⏱</span><span class="nav-label">Cronômetro</span>
+    </button>
+    <button class="nav-item" data-page="notes">
+      <span class="nav-icon">📝</span><span class="nav-label">Notas</span>
+    </button>
+    <button class="nav-item" data-page="tasks">
+      <span class="nav-icon">✅</span><span class="nav-label">Tarefas</span>
+    </button>
+
+    <div class="nav-section-label">Planejamento</div>
+    <button class="nav-item" data-page="schedule">
+      <span class="nav-icon">📅</span><span class="nav-label">Cronograma</span>
+    </button>
+    <button class="nav-item" data-page="goals">
+      <span class="nav-icon">🎯</span><span class="nav-label">Metas</span>
+    </button>
+    <button class="nav-item" data-page="subjects">
+      <span class="nav-icon">📚</span><span class="nav-label">Matérias</span>
+    </button>
+
+    <div class="nav-section-label">Ferramentas</div>
+    <button class="nav-item" data-page="flashcards">
+      <span class="nav-icon">🃏</span><span class="nav-label">Flashcards</span>
+    </button>
+    <button class="nav-item" data-page="calculator">
+      <span class="nav-icon">🧮</span><span class="nav-label">Calculadora</span>
+    </button>
+    <button class="nav-item" data-page="mindmap">
+      <span class="nav-icon">🗺</span><span class="nav-label">Mapa Mental</span>
+    </button>
+    <button class="nav-item" data-page="music">
+      <span class="nav-icon">🎵</span><span class="nav-label">Sons de Foco</span>
+    </button>
+
+    <div class="nav-section-label">Análise</div>
+    <button class="nav-item" data-page="history">
+      <span class="nav-icon">📊</span><span class="nav-label">Histórico</span>
+    </button>
+    <button class="nav-item" data-page="stats">
+      <span class="nav-icon">📈</span><span class="nav-label">Estatísticas</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="daily-quote-mini" id="sidebarQuote"></div>
+    <div class="sidebar-clock" id="sidebarClock"></div>
+  </div>
+</aside>
+
+<!-- ═══════════════════ TOPBAR ═══════════════════ -->
+<div class="topbar">
+  <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+  <div class="topbar-title" id="topbarTitle">Dashboard</div>
+  <div class="topbar-right">
+    <div class="topbar-date" id="topbarDate"></div>
+    <div class="xp-bar-wrap" title="XP de estudos hoje">
+      <div class="xp-label">XP</div>
+      <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+      <div class="xp-val" id="xpVal">0</div>
+    </div>
+    <div class="streak-badge" id="streakBadge" title="Dias consecutivos">🔥 <span id="streakDays">0</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<main class="main-content">
+
+<!-- ░░░░░░ PAGE: DASHBOARD ░░░░░░ -->
+<section class="page active" id="page-dashboard">
+  <div class="page-hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">☀️ Bem-vindo de volta</p>
+      <h1 class="hero-headline">Pronto para<br><em>conquistar hoje?</em></h1>
+    </div>
+    <div class="hero-stats-row">
+      <div class="hstat"><span class="hstat-n" id="dash-mins">0</span><span class="hstat-l">min hoje</span></div>
+      <div class="hstat"><span class="hstat-n" id="dash-tasks">0</span><span class="hstat-l">tarefas feitas</span></div>
+      <div class="hstat"><span class="hstat-n" id="dash-sessions">0</span><span class="hstat-l">sessões</span></div>
+      <div class="hstat"><span class="hstat-n" id="dash-cards">0</span><span class="hstat-l">flashcards</span></div>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <!-- Quick Timer -->
+    <div class="dcard dcard--wide">
+      <div class="dcard-head"><span>⏱ Timer Rápido</span></div>
+      <div class="quick-timer">
+        <div class="qt-display" id="qtDisplay">00:00:00</div>
+        <div class="qt-subject-wrap">
+          <input class="qt-subject" id="qtSubject" placeholder="O que vai estudar agora?"/>
+        </div>
+        <div class="qt-btns">
+          <button class="qbtn qbtn--go" id="qtStart">▶ Iniciar</button>
+          <button class="qbtn qbtn--pause" id="qtPause" disabled>⏸</button>
+          <button class="qbtn qbtn--stop" id="qtStop">⏹ Encerrar</button>
+        </div>
+        <div class="qt-presets">
+          <span class="preset-label">Rápido:</span>
+          <button class="preset-btn" data-min="15">15min</button>
+          <button class="preset-btn" data-min="25">25min</button>
+          <button class="preset-btn" data-min="45">45min</button>
+          <button class="preset-btn" data-min="60">1h</button>
+          <button class="preset-btn" data-min="90">1h30</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarefas do Dia -->
+    <div class="dcard">
+      <div class="dcard-head"><span>✅ Tarefas do Dia</span><button class="dcard-link" data-goto="tasks">ver todas →</button></div>
+      <div class="dash-task-list" id="dashTaskList"></div>
+      <div class="dash-task-add">
+        <input class="dash-task-input" id="dashTaskInput" placeholder="Nova tarefa rápida..."/>
+        <button class="qbtn qbtn--go" id="dashTaskAdd">+</button>
+      </div>
+    </div>
+
+    <!-- Metas de Hoje -->
+    <div class="dcard">
+      <div class="dcard-head"><span>🎯 Metas de Hoje</span><button class="dcard-link" data-goto="goals">gerir →</button></div>
+      <div class="goals-dash-list" id="goalsDashList"></div>
+    </div>
+
+    <!-- Última nota -->
+    <div class="dcard">
+      <div class="dcard-head"><span>📝 Última Nota</span><button class="dcard-link" data-goto="notes">abrir →</button></div>
+      <div class="last-note-preview" id="lastNotePreview"><p class="empty-hint">Nenhuma nota ainda.</p></div>
+    </div>
+
+    <!-- Flashcard rápido -->
+    <div class="dcard">
+      <div class="dcard-head"><span>🃏 Revisar Agora</span><button class="dcard-link" data-goto="flashcards">todos →</button></div>
+      <div class="dash-flash-wrap" id="dashFlashWrap">
+        <p class="empty-hint">Nenhum flashcard criado.</p>
+      </div>
+    </div>
+
+    <!-- Citação -->
+    <div class="dcard dcard--quote">
+      <div class="quote-mark">❝</div>
+      <p class="quote-body" id="dashQuoteText"></p>
+      <p class="quote-by" id="dashQuoteAuthor"></p>
+      <button class="dcard-link" id="dashNewQuote">nova citação →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░ PAGE: TIMER ░░░░░░ -->
+<section class="page" id="page-timer">
+  <div class="page-header"><h2 class="page-title">⏱ Cronômetro de Estudo</h2></div>
+  <div class="timer-tabs-bar">
+    <button class="ttab active" data-ttab="sw">Cronômetro Livre</button>
+    <button class="ttab" data-ttab="pom">Pomodoro</button>
+    <button class="ttab" data-ttab="cd">Contagem Regressiva</button>
+    <button class="ttab" data-ttab="interval">Intervalo</button>
+  </div>
+  <div class="timer-main-grid">
+    <!-- STOPWATCH -->
+    <div class="tpanel tpanel--sw active" id="tpanel-sw">
+      <div class="big-timer-display" id="swDisplay">00:00:00</div>
+      <input class="timer-subject-field" id="swSubject" placeholder="Matéria / Tópico estudado..."/>
+      <div class="timer-btn-row">
+        <button class="tbtn tbtn--go" id="swStart">▶ Iniciar</button>
+        <button class="tbtn tbtn--pause" id="swPause" disabled>⏸ Pausar</button>
+        <button class="tbtn tbtn--reset" id="swReset">↺ Zerar</button>
+        <button class="tbtn tbtn--lap" id="swLap" disabled>⊕ Lap</button>
+      </div>
+      <div class="lap-list" id="lapList"></div>
+    </div>
+    <!-- POMODORO -->
+    <div class="tpanel" id="tpanel-pom">
+      <div class="pom-phase-badge" id="pomPhaseBadge">🍅 FOCO</div>
+      <div class="big-timer-display" id="pomDisplay">25:00</div>
+      <svg class="pom-svg" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="90" class="pom-ring-bg"/>
+        <circle cx="100" cy="100" r="90" class="pom-ring-fg" id="pomSvgRing"/>
+      </svg>
+      <div class="pom-meta">Ciclo <strong id="pomCycleNum">1</strong> de 4 &nbsp;|&nbsp; Sessões: <strong id="pomSessionCount">0</strong></div>
+      <div class="timer-btn-row">
+        <button class="tbtn tbtn--go" id="pomStart">▶ Iniciar</button>
+        <button class="tbtn tbtn--pause" id="pomPause" disabled>⏸ Pausar</button>
+        <button class="tbtn tbtn--reset" id="pomReset">↺ Resetar</button>
+      </div>
+      <div class="pom-cfg">
+        <label>Foco <input type="number" id="pomFocus" value="25" min="1" max="90"/> min</label>
+        <label>Pausa Curta <input type="number" id="pomShort" value="5" min="1" max="30"/> min</label>
+        <label>Pausa Longa <input type="number" id="pomLong" value="15" min="5" max="60"/> min</label>
+        <label>Ciclos p/ pausa longa <input type="number" id="pomLongEvery" value="4" min="2" max="8"/></label>
+      </div>
+    </div>
+    <!-- COUNTDOWN -->
+    <div class="tpanel" id="tpanel-cd">
+      <div class="big-timer-display" id="cdDisplay">00:30:00</div>
+      <div class="cd-set">
+        <div class="cd-field"><label>H</label><input type="number" id="cdH" value="0" min="0" max="23"/></div>
+        <div class="cd-colon">:</div>
+        <div class="cd-field"><label>M</label><input type="number" id="cdM" value="30" min="0" max="59"/></div>
+        <div class="cd-colon">:</div>
+        <div class="cd-field"><label>S</label><input type="number" id="cdS" value="0" min="0" max="59"/></div>
+      </div>
+      <div class="cd-quick-btns">
+        <button class="preset-btn" data-cd="5">5min</button>
+        <button class="preset-btn" data-cd="10">10min</button>
+        <button class="preset-btn" data-cd="20">20min</button>
+        <button class="preset-btn" data-cd="30">30min</button>
+        <button class="preset-btn" data-cd="45">45min</button>
+        <button class="preset-btn" data-cd="60">1h</button>
+      </div>
+      <div class="timer-btn-row">
+        <button class="tbtn tbtn--go" id="cdStart">▶ Iniciar</button>
+        <button class="tbtn tbtn--pause" id="cdPause" disabled>⏸ Pausar</button>
+        <button class="tbtn tbtn--reset" id="cdReset">↺ Resetar</button>
+      </div>
+    </div>
+    <!-- INTERVAL -->
+    <div class="tpanel" id="tpanel-interval">
+      <div class="interval-phase-badge" id="intervalPhaseBadge">⚡ ATIVO</div>
+      <div class="big-timer-display" id="intervalDisplay">00:00</div>
+      <div class="interval-cfg">
+        <label>Ativo (s) <input type="number" id="intActive" value="30" min="5"/></label>
+        <label>Descanso (s) <input type="number" id="intRest" value="10" min="5"/></label>
+        <label>Rodadas <input type="number" id="intRounds" value="8" min="1"/></label>
+      </div>
+      <div class="interval-progress" id="intervalProgress">Rodada <strong id="intCurRound">1</strong> / <span id="intTotalRounds">8</span></div>
+      <div class="timer-btn-row">
+        <button class="tbtn tbtn--go" id="intStart">▶ Iniciar</button>
+        <button class="tbtn tbtn--pause" id="intPause" disabled>⏸ Pausar</button>
+        <button class="tbtn tbtn--reset" id="intReset">↺ Resetar</button>
+      </div>
+    </div>
+
+    <!-- SIDE PANEL -->
+    <div class="timer-side-panel">
+      <div class="tsp-section">
+        <div class="tsp-title">📊 Hoje</div>
+        <div class="tsp-stat"><span>Tempo estudado</span><strong id="tspMins">0min</strong></div>
+        <div class="tsp-stat"><span>Sessões</span><strong id="tspSessions">0</strong></div>
+        <div class="tsp-stat"><span>Pomodoros</span><strong id="tspPomodoros">0</strong></div>
+      </div>
+      <div class="tsp-section">
+        <div class="tsp-title">📋 Histórico Recente</div>
+        <div class="tsp-history" id="tspHistory"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░ PAGE: NOTAS ░░░░░░ -->
+<section class="page" id="page-notes">
+  <div class="page-header">
+    <h2 class="page-title">📝 Bloco de Notas</h2>
+    <div class="page-header-actions">
+      <button class="hbtn" id="noteNew">＋ Nova Nota</button>
+      <button class="hbtn hbtn--accent" id="noteSave">💾 Salvar</button>
+    </div>
+  </div>
+  <div class="notes-shell">
+    <div class="notes-sidebar">
+      <input class="notes-search" id="notesSearch" placeholder="🔍 Buscar notas..."/>
+      <div class="notes-sidebar-list" id="notesSidebarList"></div>
+    </div>
+    <div class="notes-editor-area">
+      <input class="note-big-title" id="noteBigTitle" placeholder="Título da nota..."/>
+      <div class="note-tag-row">
+        <span class="tag-label">Tags:</span>
+        <input class="note-tags-input" id="noteTagsInput" placeholder="separadas por vírgula"/>
+      </div>
+      <div class="note-richbar">
+        <button class="rbar-btn" data-cmd="bold"><b>B</b></button>
+        <button class="rbar-btn" data-cmd="italic"><i>I</i></button>
+        <button class="rbar-btn" data-cmd="underline"><u>U</u></button>
+        <button class="rbar-btn" data-cmd="strikeThrough"><s>S</s></button>
+        <div class="rbar-sep"></div>
+        <button class="rbar-btn" data-cmd="insertUnorderedList">☰</button>
+        <button class="rbar-btn" data-cmd="insertOrderedList">①</button>
+        <button class="rbar-btn" data-cmd="insertHorizontalRule">—</button>
+        <div class="rbar-sep"></div>
+        <button class="rbar-btn" data-cmd="formatBlock" data-val="h2">H2</button>
+        <button class="rbar-btn" data-cmd="formatBlock" data-val="h3">H3</button>
+        <button class="rbar-btn" data-cmd="formatBlock" data-val="p">¶</button>
+        <div class="rbar-sep"></div>
+        <select class="rbar-select" id="fontSizeSelect">
+          <option value="2">Pequeno</option>
+          <option value="3" selected>Normal</option>
+          <option value="4">Grande</option>
+          <option value="5">Maior</option>
+        </select>
+      </div>
+      <div class="note-content-area" id="noteContentArea" contenteditable="true" placeholder="Comece a escrever..."></div>
+      <div class="note-statusbar">
+        <span id="noteStatus">—</span>
+        <span id="noteWordCount">0 palavras</span>
+        <span id="noteCharCount2">0 chars</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░ PAGE: TAREFAS ░░░░░░ -->
+<section class="page" id="page-tasks">
+  <div class="page-header">
+    <h2 class="page-title">✅ Gerenciador de Tarefas</h2>
+  </div>
+  <div class="tasks-shell">
+    <div class="tasks-add-box">
+      <input class="tasks-main-input" id="tasksMainInput" placeholder="Descreva sua tarefa..."/>
+      <div class="tasks-add-row2">
+        <select class="tasks-sel" id="tasksPriority">
+          <option value="high">🔴 Alta</option>
+          <option value="medium" selected>🟡 Média</option>
+          <option value="low">🟢 Baixa</option>
+        </select>
+        <select class="tasks-sel" id="tasksCategory">
+          <option value="study">📚 Estudo</option>
+          <option value="exercise">🏋️ Exercício</option>
+          <option value="reading">📖 Leitura</option>
+          <option value="project">🛠 Projeto</option>
+          <option value="other">📌 Outro</option>
+        </select>
+        <input type="date" class="tasks-sel" id="tasksDueDate"/>
+        <button class="hbtn hbtn--accent" id="tasksAddBtn">Adicionar</button>
+      </div>
+    </div>
+
+    <div class="tasks-board">
+      <div class="tasks-col">
+        <div class="tasks-col-head tasks-col-head--todo">📋 A Fazer <span class="tasks-col-count" id="colCountTodo">0</span></div>
+        <div class="tasks-col-body" id="colTodo"></div>
+      </div>
+      <div class="tasks-col">
+        <div class="tasks-col-head tasks-col-head--doing">⚡ Em Andamento <span class="tasks-col-count" id="colCountDoing">0</span></div>
+        <div class="tasks-col-body" id="colDoing"></div>
+      </div>
+      <div class="tasks-col">
+        <div class="tasks-col-head tasks-col-head--done">✅ Concluídas <span class="tasks-col-count" id="colCountDone">0</span></div>
+        <div class="tasks-col-body" id="colDone"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░ PAGE: CRONOGRAMA ░░░░░░ -->
+<section class="page" id="page-schedule">
+  <div class="page-header">
+    <h2 class="page-title">📅 Cronograma Semanal</h2>
+    <button class="hbtn hbtn--accent" id="schedAddBtn">＋ Adicionar Aula</button>
+  </div>
+  <div class="sched-form-box hidden" id="schedFormBox">
+    <div class="sched-form-row">
+      <select id="sfDay"><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option><option>Sábado</option><option>Domingo</option></select>
+      <input type="time" id="sfStart" value="08:00"/>
+      <input type="time" id="sfEnd" value="09:00"/>
+      <input type="text" id="sfSubject" placeholder="Matéria"/>
+      <input type="text" id="sfTeacher" placeholder="Professor (opcional)"/>
+      <select id="sfColor">
+        <option value="#e8ff47">🟡 Amarelo</option>
+        <option value="#4db8ff">🔵 Azul</option>
+        <option value="#ff4d6d">🔴 Vermelho</option>
+        <option value="#39d98a">🟢 Verde</option>
+        <option value="#ffa94d">🟠 Laranja</option>
+        <option value="#c77dff">🟣 Roxo</option>
+      </select>
+      <button class="hbtn hbtn--accent" id="sfSave">Salvar</button>
+      <button class="hbtn" id="sfCancel">Cancelar</button>
+    </div>
+  </div>
+  <div class="sched-week-grid" id="schedWeekGrid"></div>
+</section>
+
+<!-- ░░░░░░ PAGE: METAS ░░░░░░ -->
+<section class="page" id="page-goals">
+  <div class="page-header">
+    <h2 class="page-title">🎯 Metas de Estudo</h2>
+    <button class="hbtn hbtn--accent" id="goalAddBtn">＋ Nova Meta</button>
+  </div>
+  <div class="goals-add-box hidden" id="goalsAddBox">
+    <input class="goals-input-title" id="goalTitle" placeholder="Descrição da meta..."/>
+    <div class="goals-add-row2">
+      <select id="goalType">
+        <option value="daily">📅 Diária</option>
+        <option value="weekly">📆 Semanal</option>
+        <option value="monthly">🗓 Mensal</option>
+        <option value="custom">🏆 Projeto</option>
+      </select>
+      <input type="number" id="goalTarget" placeholder="Meta (horas/tarefas)" min="1" value="2"/>
+      <select id="goalMetric">
+        <option value="hours">Horas de estudo</option>
+        <option value="tasks">Tarefas concluídas</option>
+        <option value="pages">Páginas lidas</option>
+        <option value="exercises">Exercícios</option>
+      </select>
+      <input type="date" id="goalDeadline"/>
+      <button class="hbtn hbtn--accent" id="goalSaveBtn">Salvar</button>
+      <button class="hbtn" id="goalCancelBtn">Cancelar</button>
+    </div>
+  </div>
+  <div class="goals-grid" id="goalsGrid"></div>
+</section>
+
+<!-- ░░░░░░ PAGE: MATÉRIAS ░░░░░░ -->
+<section class="page" id="page-subjects">
+  <div class="page-header">
+    <h2 class="page-title">📚 Minhas Matérias</h2>
+    <button class="hbtn hbtn--accent" id="subjAddBtn">＋ Nova Matéria</button>
+  </div>
+  <div class="subj-add-box hidden" id="subjAddBox">
+    <input class="goals-input-title" id="subjName" placeholder="Nome da matéria..."/>
+    <div class="goals-add-row2">
+      <input type="text" id="subjTeacher" placeholder="Professor"/>
+      <input type="number" id="subjHoursWeek" placeholder="h/semana" min="1" value="4"/>
+      <select id="subjColor">
+        <option value="#e8ff47">🟡 Amarelo</option>
+        <option value="#4db8ff">🔵 Azul</option>
+        <option value="#ff4d6d">🔴 Vermelho</option>
+        <option value="#39d98a">🟢 Verde</option>
+        <option value="#ffa94d">🟠 Laranja</option>
+        <option value="#c77dff">🟣 Roxo</option>
+      </select>
+      <select id="subjDifficulty">
+        <option value="easy">😊 Fácil</option>
+        <option value="medium">😐 Médio</option>
+        <option value="hard">😤 Difícil</option>
+      </select>
+      <button class="hbtn hbtn--accent" id="subjSaveBtn">Salvar</button>
+      <button class="hbtn" id="subjCancelBtn">Cancelar</button>
+    </div>
+  </div>
+  <div class="subjects-grid" id="subjectsGrid"></div>
+</section>
+
+<!-- ░░░░░░ PAGE: FLASHCARDS ░░░░░░ -->
+<section class="page" id="page-flashcards">
+  <div class="page-header">
+    <h2 class="page-title">🃏 Flashcards</h2>
+    <div class="page-header-actions">
+      <button class="hbtn" id="fcAddBtn">＋ Novo Card</button>
+      <button class="hbtn hbtn--accent" id="fcStudyBtn">▶ Estudar</button>
+    </div>
+  </div>
+  <!-- CREATE FORM -->
+  <div class="fc-add-form hidden" id="fcAddForm">
+    <div class="fc-form-inner">
+      <select class="tasks-sel" id="fcDeckSel"></select>
+      <input class="goals-input-title" id="fcQuestion" placeholder="Pergunta / Frente..."/>
+      <textarea class="fc-answer-area" id="fcAnswer" placeholder="Resposta / Verso..."></textarea>
+      <div class="goals-add-row2">
+        <input type="text" id="fcNewDeck" placeholder="Ou crie um baralho novo..."/>
+        <button class="hbtn hbtn--accent" id="fcSaveCard">Salvar Card</button>
+        <button class="hbtn" id="fcCancelAdd">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  <!-- STUDY MODE -->
+  <div class="fc-study-mode hidden" id="fcStudyMode">
+    <div class="fc-progress-bar"><div class="fc-progress-fill" id="fcProgressFill"></div></div>
+    <div class="fc-progress-label" id="fcProgressLabel">Card 1 de 1</div>
+    <div class="fc-card-wrap">
+      <div class="fc-card" id="fcCard">
+        <div class="fc-front" id="fcFront"></div>
+        <div class="fc-back hidden" id="fcBack"></div>
+      </div>
+    </div>
+    <div class="fc-study-btns">
+      <button class="hbtn" id="fcFlip">🔄 Virar</button>
+      <button class="hbtn fc-easy" id="fcEasy" disabled>😊 Fácil</button>
+      <button class="hbtn fc-medium" id="fcMedium" disabled>😐 Ok</button>
+      <button class="hbtn fc-hard" id="fcHard" disabled>😤 Difícil</button>
+      <button class="hbtn" id="fcEndStudy">✕ Sair</button>
+    </div>
+    <div class="fc-study-stats">Acertos: <strong id="fcHits">0</strong> | Erros: <strong id="fcMisses">0</strong></div>
+  </div>
+  <!-- DECK LIST -->
+  <div class="fc-deck-area" id="fcDeckArea"></div>
+</section>
+
+<!-- ░░░░░░ PAGE: CALCULADORA ░░░░░░ -->
+<section class="page" id="page-calculator">
+  <div class="page-header"><h2 class="page-title">🧮 Calculadora Científica</h2></div>
+  <div class="calc-shell">
+    <div class="calc-main">
+      <div class="calc-display">
+        <div class="calc-expr" id="calcExpr"></div>
+        <div class="calc-result" id="calcResult">0</div>
+      </div>
+      <div class="calc-grid">
+        <!-- Row 1 -->
+        <button class="cbtn cbtn--fn" data-action="sin">sin</button>
+        <button class="cbtn cbtn--fn" data-action="cos">cos</button>
+        <button class="cbtn cbtn--fn" data-action="tan">tan</button>
+        <button class="cbtn cbtn--fn" data-action="log">log</button>
+        <button class="cbtn cbtn--fn" data-action="ln">ln</button>
+        <!-- Row 2 -->
+        <button class="cbtn cbtn--fn" data-action="sqrt">√</button>
+        <button class="cbtn cbtn--fn" data-action="pow2">x²</button>
+        <button class="cbtn cbtn--fn" data-action="pow3">x³</button>
+        <button class="cbtn cbtn--fn" data-action="inv">1/x</button>
+        <button class="cbtn cbtn--fn" data-action="pi">π</button>
+        <!-- Row 3 -->
+        <button class="cbtn cbtn--fn" data-action="e">e</button>
+        <button class="cbtn cbtn--fn" data-action="abs">|x|</button>
+        <button class="cbtn cbtn--fn" data-action="pct">%</button>
+        <button class="cbtn cbtn--fn" data-action="fact">n!</button>
+        <button class="cbtn cbtn--clear" data-action="AC">AC</button>
+        <!-- Row 4 -->
+        <button class="cbtn" data-val="7">7</button>
+        <button class="cbtn" data-val="8">8</button>
+        <button class="cbtn" data-val="9">9</button>
+        <button class="cbtn cbtn--op" data-val="÷">÷</button>
+        <button class="cbtn cbtn--op" data-action="back">⌫</button>
+        <!-- Row 5 -->
+        <button class="cbtn" data-val="4">4</button>
+        <button class="cbtn" data-val="5">5</button>
+        <button class="cbtn" data-val="6">6</button>
+        <button class="cbtn cbtn--op" data-val="×">×</button>
+        <button class="cbtn cbtn--op" data-val="(">(</button>
+        <!-- Row 6 -->
+        <button class="cbtn" data-val="1">1</button>
+        <button class="cbtn" data-val="2">2</button>
+        <button class="cbtn" data-val="3">3</button>
+        <button class="cbtn cbtn--op" data-val="−">−</button>
+        <button class="cbtn cbtn--op" data-val=")">)</button>
+        <!-- Row 7 -->
+        <button class="cbtn cbtn--zero" data-val="0">0</button>
+        <button class="cbtn" data-val=".">.</button>
+        <button class="cbtn cbtn--op" data-val="+">+</button>
+        <button class="cbtn cbtn--eq" data-action="eq">=</button>
+      </div>
+      <div class="calc-history-label">Histórico</div>
+      <div class="calc-history-list" id="calcHistoryList"></div>
+    </div>
+    <div class="calc-side">
+      <div class="calc-side-title">Conversores</div>
+      <div class="conv-tabs">
+        <button class="conv-tab active" data-conv="length">Comprimento</button>
+        <button class="conv-tab" data-conv="mass">Massa</button>
+        <button class="conv-tab" data-conv="temp">Temperatura</button>
+        <button class="conv-tab" data-conv="time">Tempo</button>
+        <button class="conv-tab" data-conv="percent">Porcentagem</button>
+      </div>
+      <div class="conv-panel" id="convPanel"></div>
+      <div class="calc-side-title" style="margin-top:20px">Fórmulas Rápidas</div>
+      <div class="formulas-list">
+        <div class="formula-item"><span class="f-name">Área círculo</span><span class="f-val">π × r²</span></div>
+        <div class="formula-item"><span class="f-name">Pitágoras</span><span class="f-val">a² + b² = c²</span></div>
+        <div class="formula-item"><span class="f-name">Bhaskara</span><span class="f-val">(-b ± √Δ) / 2a</span></div>
+        <div class="formula-item"><span class="f-name">Velocidade</span><span class="f-val">v = Δs / Δt</span></div>
+        <div class="formula-item"><span class="f-name">F = ma</span><span class="f-val">Newton</span></div>
+        <div class="formula-item"><span class="f-name">E = mc²</span><span class="f-val">Einstein</span></div>
+        <div class="formula-item"><span class="f-name">Ohm</span><span class="f-val">V = R × I</span></div>
+        <div class="formula-item"><span class="f-name">pH</span><span class="f-val">-log[H⁺]</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░ PAGE: MAPA MENTAL ░░░░░░ -->
+<section class="page" id="page-mindmap">
+  <div class="page-header">
+    <h2 class="page-title">🗺 Mapa Mental</h2>
+    <div class="page-header-actions">
+      <button class="hbtn" id="mmAddNode">＋ Nó</button>
+      <button class="hbtn" id="mmAddChild">↳ Filho</button>
+      <button class="hbtn hbtn--accent" id="mmClear">Limpar</button>
+    </div>
+  </div>
+  <div class="mm-shell">
+    <canvas class="mm-canvas" id="mmCanvas"></canvas>
+    <div class="mm-instructions">Clique em um nó para selecioná-lo · Dê duplo-clique para editar · Arraste para mover</div>
+    <div class="mm-toolbar">
+      <label>Cor: <input type="color" id="mmColor" value="#e8ff47"/></label>
+      <label>Texto: <input type="text" id="mmText" placeholder="Editar texto..." style="width:160px"/></label>
+      <button class="hbtn hbtn--accent" id="mmApplyText">Aplicar</button>
+      <button class="hbtn" id="mmDeleteNode">🗑 Deletar Nó</button>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░ PAGE: SONS DE FOCO ░░░░░░ -->
+<section class="page" id="page-music">
+  <div class="page-header"><h2 class="page-title">🎵 Sons de Foco</h2></div>
+  <div class="music-shell">
+    <div class="music-player">
+      <div class="music-now-playing">
+        <div class="music-icon-big" id="musicIconBig">🌧</div>
+        <div class="music-info">
+          <div class="music-track-name" id="musicTrackName">Nenhum som ativo</div>
+          <div class="music-track-desc" id="musicTrackDesc">Escolha um ambiente abaixo</div>
+        </div>
+      </div>
+      <div class="music-vol-row">
+        <span>🔈</span>
+        <input type="range" class="music-vol-slider" id="musicVol" min="0" max="1" step="0.01" value="0.5"/>
+        <span>🔊</span>
+      </div>
+      <div class="music-controls">
+        <button class="mbtn" id="musicPlay">▶ Iniciar</button>
+        <button class="mbtn" id="musicStop">⏹ Parar</button>
+      </div>
+    </div>
+    <div class="music-grid" id="musicGrid"></div>
+    <div class="music-timer-section">
+      <div class="music-timer-title">⏰ Temporizador de foco</div>
+      <div class="music-timer-row">
+        <label>Parar após <input type="number" id="musicTimerMin" value="25" min="1" max="180"/> minutos</label>
+        <button class="hbtn" id="musicTimerToggle">Ativar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░ PAGE: HISTÓRICO ░░░░░░ -->
+<section class="page" id="page-history">
+  <div class="page-header">
+    <h2 class="page-title">📊 Histórico de Sessões</h2>
+    <button class="hbtn" id="histClearBtn">Limpar Tudo</button>
+  </div>
+  <div class="hist-shell">
+    <div class="hist-filters">
+      <button class="filter-btn active" data-hf="all">Todas</button>
+      <button class="filter-btn" data-hf="today">Hoje</button>
+      <button class="filter-btn" data-hf="week">Esta Semana</button>
+    </div>
+    <div class="hist-list" id="histListEl"></div>
+  </div>
+</section>
+
+<!-- ░░░░░░ PAGE: ESTATÍSTICAS ░░░░░░ -->
+<section class="page" id="page-stats">
+  <div class="page-header"><h2 class="page-title">📈 Estatísticas</h2></div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-card-icon">⏱</div><div class="stat-card-val" id="stTotalHours">0h 0min</div><div class="stat-card-label">Total estudado</div></div>
+    <div class="stat-card"><div class="stat-card-icon">🔥</div><div class="stat-card-val" id="stStreak">0</div><div class="stat-card-label">Dias consecutivos</div></div>
+    <div class="stat-card"><div class="stat-card-icon">✅</div><div class="stat-card-val" id="stTasks">0</div><div class="stat-card-label">Tarefas concluídas</div></div>
+    <div class="stat-card"><div class="stat-card-icon">🃏</div><div class="stat-card-val" id="stFlash">0</div><div class="stat-card-label">Flashcards revisados</div></div>
+    <div class="stat-card"><div class="stat-card-icon">📝</div><div class="stat-card-val" id="stNotes">0</div><div class="stat-card-label">Notas criadas</div></div>
+    <div class="stat-card"><div class="stat-card-icon">🍅</div><div class="stat-card-val" id="stPomodoros">0</div><div class="stat-card-label">Pomodoros completos</div></div>
+  </div>
+  <div class="stats-chart-title">⏱ Tempo por dia (últimos 7 dias)</div>
+  <div class="bar-chart-wrap">
+    <canvas id="weekChart" width="700" height="200"></canvas>
+  </div>
+  <div class="stats-chart-title">📚 Distribuição por matéria</div>
+  <div class="subj-dist-wrap" id="subjDistWrap"></div>
+</section>
+
+</main><!-- /main-content -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
